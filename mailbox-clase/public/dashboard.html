@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Mailbox de la Clase</title>
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <main class="page-shell dashboard-shell">
+    <section id="loginView" class="card main-card">
+      <div class="mascot-wrap small-mascot" aria-hidden="true">
+        <img class="cat-mascot" src="gato-panzon.png" alt="">
+      </div>
+
+      <div class="header-group">
+        <p class="eyebrow">Administracion</p>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Ingresa la clave para revisar las preguntas anonimas.</p>
+      </div>
+
+      <form id="loginForm" class="form">
+        <div class="field">
+          <label for="password">Clave</label>
+          <input type="password" id="password" name="password" placeholder="Clave del dashboard" required>
+        </div>
+        <button type="submit" class="button primary-button">Entrar</button>
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <a class="text-link" href="index.html">Volver al formulario</a>
+      <p class="credit">Creado por Kathia Cid</p>
+    </section>
+
+    <section id="dashboardView" class="dashboard-container hidden">
+      <div class="dashboard-header card">
+        <div>
+          <p class="eyebrow">Administracion</p>
+          <h1>Panel de la clase</h1>
+          <p class="subtitle">Administra preguntas, memes y ganadores de concursos desde un solo lugar.</p>
+        </div>
+        <div class="actions">
+          <a class="button secondary-button" href="index.html">Volver al formulario</a>
+          <button id="logoutButton" class="button ghost-button" type="button">Cerrar sesion</button>
+        </div>
+      </div>
+
+      <p id="dashboardMessage" class="message dashboard-message" aria-live="polite"></p>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Preguntas</p>
+          <h2>Preguntas anonimas</h2>
+          <p id="questionCount" class="subtitle">Cargando preguntas...</p>
+        </div>
+        <div id="questionsList" class="questions-list"></div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Memes</p>
+          <h2>Galeria de memes</h2>
+          <p class="subtitle">Los memes se muestran desde la carpeta compartida de Google Drive.</p>
+        </div>
+
+        <div class="card drive-card">
+          <div class="drive-card-header">
+            <p class="question-name">Carpeta de memes</p>
+            <a class="button secondary-button" href="https://drive.google.com/drive/folders/19ULU3-WvQdaT7sV4HK9ht-l2nOoXTJqj?usp=sharing" target="_blank" rel="noreferrer">Abrir en Drive</a>
+          </div>
+          <p class="subtitle">Sube fotos o videos a esta carpeta y apareceran en la seccion publica de memes.</p>
+          <iframe
+            class="drive-frame"
+            title="Memes desde Google Drive"
+            src="https://drive.google.com/embeddedfolderview?id=19ULU3-WvQdaT7sV4HK9ht-l2nOoXTJqj#grid"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Competencia</p>
+          <h2>Concursos de la clase</h2>
+          <p class="subtitle">Crea competencias en curso o finalizadas con ganador y participantes.</p>
+        </div>
+
+        <div id="winnersList" class="winner-grid"></div>
+
+        <div class="card question-card" style="margin-top: 18px;">
+          <form id="competitionForm" class="form">
+            <div class="field">
+              <label for="competitionTitle">Nombre de la competencia</label>
+              <input type="text" id="competitionTitle" maxlength="90" placeholder="Ej: Trivia de Redes" required>
+            </div>
+            <div class="field">
+              <label for="competitionStatus">Estado</label>
+              <select id="competitionStatus" required>
+                <option value="active">En curso</option>
+                <option value="finished">Finalizada</option>
+              </select>
+            </div>
+            <div class="field" id="limitField">
+              <label for="competitionLimit">Puntaje limite</label>
+              <input type="number" id="competitionLimit" min="1" step="1" placeholder="Ej: 3">
+            </div>
+            <div class="field" id="winnerField">
+              <label for="competitionWinner">Ganador</label>
+              <select id="competitionWinner">
+                <option value="" selected>Selecciona un alumno...</option>
+                <option value="Victor Aguilera">Victor Aguilera</option>
+                <option value="Valeska Alvarez">Valeska Alvarez</option>
+                <option value="Fernando Amaro">Fernando Amaro</option>
+                <option value="Vanessa Aravena">Vanessa Aravena</option>
+                <option value="Genesis Ardiles">Genesis Ardiles</option>
+                <option value="Pablo Arriagada">Pablo Arriagada</option>
+                <option value="Giuliano Arriagada">Giuliano Arriagada</option>
+                <option value="Angel Bruzzese">Angel Bruzzese</option>
+                <option value="Gustavo Cardenas">Gustavo Cardenas</option>
+                <option value="Mario Cavada">Mario Cavada</option>
+                <option value="Juan Diaz">Juan Diaz</option>
+                <option value="Carlos Gutierrez">Carlos Gutierrez</option>
+                <option value="Carolina Hidalgo">Carolina Hidalgo</option>
+                <option value="Ayleen Llanten">Ayleen Llanten</option>
+                <option value="Arnaldo Morales">Arnaldo Morales</option>
+                <option value="Yazmin Pasten">Yazmin Pasten</option>
+                <option value="Roberto Torres">Roberto Torres</option>
+                <option value="Karla Urzua">Karla Urzua</option>
+                <option value="Adolfo Valdebenito">Adolfo Valdebenito</option>
+                <option value="Rodrigo Valencia">Rodrigo Valencia</option>
+                <option value="Nicolas Valenzuela">Nicolas Valenzuela</option>
+                <option value="Bastian Vargas">Bastian Vargas</option>
+                <option value="Javiera Zamorano">Javiera Zamorano</option>
+                <option value="Miguel Tapia">Miguel Tapia</option>
+                <option value="Mauricio Duarte">Mauricio Duarte</option>
+                <option value="Profe Felipe">Profe Felipe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="competitionParticipants">Participantes y puntos</label>
+              <textarea id="competitionParticipants" rows="6" placeholder="Escribe uno por linea:&#10;Ana|5&#10;Pedro|3&#10;Vale|2"></textarea>
+              <p class="helper helper-left">Formato: `Nombre|Puntos`. En una competencia en curso, si alguien llega al puntaje limite quedara marcado automaticamente como ganador.</p>
+            </div>
+            <button type="submit" id="competitionSubmitButton" class="button primary-button">Guardar competencia</button>
+            <p id="competitionMessage" class="message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="section-subheading">
+          <h3>Historial de competencias</h3>
+          <p class="subtitle">Puedes revisar y eliminar competencias antiguas desde aqui.</p>
+        </div>
+
+        <div id="adminCompetitionList" class="questions-list" style="margin-top: 18px;"></div>
+      </section>
+
+      <p class="credit dashboard-credit">Creado por Kathia Cid</p>
+    </section>
+  </main>
+
+  <script type="module" src="dashboard.js?v=12"></script>
+</body>
+</html>
